@@ -1,0 +1,122 @@
+<head>
+  <title>Prime Nest</title>
+</head>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prime Nest</title>
+  <style>
+    body { font-family: Arial; margin: 0; background: #f5f5f5; }
+    header { background: #232f3e; color: white; padding: 15px; text-align: center; }
+    .container { padding: 20px; }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      display: inline-block;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    button {
+      background: #ff9900;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    input {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 90%;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Prime Nest</h1>
+</header>
+
+<div class="container">
+
+  <!-- LOGIN -->
+  <div id="loginPage">
+    <h2>Login</h2>
+    <input id="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <h2>Register</h2>
+    <input id="regEmail" placeholder="Email">
+    <input id="regPassword" type="password" placeholder="Password">
+    <button onclick="register()">Register</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+    <h2>Dashboard</h2>
+
+    <p>Wallet: $0</p>
+    <p>Level: C</p>
+
+    <h3>Products</h3>
+
+    <div class="card">
+      <p>Shoes</p>
+      <p>$20</p>
+      <button onclick="buy()">Buy</button>
+    </div>
+
+    <div class="card">
+      <p>Shirt</p>
+      <p>$15</p>
+      <button onclick="buy()">Buy</button>
+    </div>
+
+    <div class="card">
+      <p>Food</p>
+      <p>$10</p>
+      <button onclick="buy()">Buy</button>
+    </div>
+
+    <br><br>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+</div>
+
+<script>
+let loggedIn = false;
+
+function register() {
+  alert("Registered (demo only)");
+}
+
+function login() {
+  loggedIn = true;
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+
+function logout() {
+  loggedIn = false;
+  document.getElementById("loginPage").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+}
+
+function buy() {
+  alert("Order placed (demo)");
+}
+</script>
+
+</body>
+</html>
